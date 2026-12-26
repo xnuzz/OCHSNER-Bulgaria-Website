@@ -4,7 +4,6 @@ import { useRoute } from 'vue-router'
 import BaseButton from '@/components/ui/BaseButton.vue'
 import AppIcon from '@/components/ui/AppIcon.vue'
 import PlaceholderImage from '@/components/ui/PlaceholderImage.vue'
-import BrandMark from './BrandMark.vue'
 import { cachedProducts, fetchProducts, useAsyncData } from '@/api/catalog.js'
 import { useI18n } from '@/i18n'
 import RedirectNotice from '@/components/ui/RedirectNotice.vue'
@@ -112,10 +111,6 @@ const { leavingFor, confirmLeave, cancelLeave } = useExternalLink()
     </div>
 
     <div class="container header__inner">
-      <RouterLink :to="{ name: 'home' }" class="header__brand" @click="closeMenu">
-        <BrandMark />
-      </RouterLink>
-
       <nav class="header__nav" :aria-label="nav.mainLabel" @mouseleave="scheduleCloseMega">
         <template v-for="link in links" :key="link.name">
           <!-- Items with a mega panel: the label is still a link, with a
@@ -307,24 +302,6 @@ const { leavingFor, confirmLeave, cancelLeave } = useExternalLink()
   height: var(--header-h);
 }
 
-.header__brand {
-  display: flex;
-  align-items: center;
-  text-decoration: none;
-  color: var(--c-ink);
-  /* Keep the logo at its natural size beside the nav. */
-  flex: 0 0 auto;
-  /* Below the desktop breakpoint there is no centred nav to balance against,
-     so the wordmark still pushes the toggle to the far edge. */
-  margin-right: auto;
-}
-
-@media (min-width: 1120px) {
-  .header__brand {
-    margin-right: 0;
-  }
-}
-
 /* Desktop nav and inline actions are hidden below 1080px. */
 .header__nav,
 .header__actions {
@@ -503,6 +480,7 @@ const { leavingFor, confirmLeave, cancelLeave } = useExternalLink()
 
 .header__toggle {
   position: relative;
+  margin-left: auto;
   display: grid;
   place-items: center;
   width: 44px;
@@ -612,15 +590,12 @@ const { leavingFor, confirmLeave, cancelLeave } = useExternalLink()
     display: block;
   }
 
-  /* On the corporate header the nav sits left of centre — set in after the
-     wordmark, with the CTA pushed hard to the right edge — rather than being
-     centred in the bar. */
+  /* No logo in the bar, so the nav sits centred on its own. */
   .header__nav {
     display: flex;
     align-items: center;
     gap: var(--sp-6);
-    /* CTA removed — the nav now carries the right side of the bar. */
-    margin-left: auto;
+    margin-inline: auto;
   }
 
   .header__actions {
